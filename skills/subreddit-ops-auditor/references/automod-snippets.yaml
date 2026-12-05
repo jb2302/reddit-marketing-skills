@@ -1,0 +1,57 @@
+# Starter AutoModerator Configuration for Brand & SaaS Subreddits
+# Paste into: https://www.reddit.com/r/YOURSUBREDDIT/about/wiki/config/automoderator
+# Separate every rule with exactly three hyphens (---).
+# Test changes in a private test subreddit before deploying to a live community.
+
+---
+# 1. Filter submissions from brand-new or low-karma accounts for manual review
+type: submission
+author:
+    account_age: "< 7 days"
+    combined_karma: "< 10"
+    satisfy_any_threshold: true
+action: filter
+action_reason: "New or low-karma account submission - review for spam"
+modmail: |
+    A new or low-karma account (u/{{author}}) submitted a post titled "{{title}}".
+    Please review it in the modqueue: {{permalink}}
+
+---
+# 2. Block common URL shorteners that hide spam destinations
+type: any
+domain+body+title: [bit.ly, tinyurl.com, t.co, goo.gl, rebrand.ly, shorturl.at]
+action: remove
+action_reason: "URL shortener not permitted"
+comment: |
+    Hi u/{{author}}, your post or comment was automatically removed because URL shorteners are not allowed here. Please repost using the full destination URL.
+
+---
+# 3. Alert moderators when a thread receives 3 or more user reports
+type: any
+reports: 3
+action: filter
+action_reason: "Reached 3 user reports - hold for moderator review"
+modmail: |
+    Item by u/{{author}} reached 3 reports and was sent to the modqueue.
+    Link: {{permalink}}
+
+---
+# 4. Flag urgent support or bug keywords to modmail (without removing the post)
+type: submission
+title+body (includes): ["outage", "down right now", "billing error", "charged twice", "security vulnerability"]
+action_reason: "Potential urgent support or incident report"
+modmail_subject: "Urgent community report: {{title}}"
+modmail: |
+    u/{{author}} posted a possible urgent support or incident thread:
+    {{permalink}}
+
+---
+# 5. Remind posters to include troubleshooting details on Help/Support flaired posts
+type: submission
+flair_text (includes): ["Help", "Support", "Bug"]
+comment_stickied: true
+comment: |
+    Thanks for posting, u/{{author}}. To help the community answer faster, please make sure your post includes:
+    - What you expected to happen vs. what actually happened
+    - Steps to reproduce or relevant error messages
+    - Never share API keys, passwords, or private billing details publicly
