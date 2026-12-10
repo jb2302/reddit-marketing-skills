@@ -105,7 +105,8 @@ Every skill in this repository enforces strict community rules:
 ## Maintainer
 
 Built and maintained by **[JB2302](https://jb2302.com/)**.
-
+* [Reddit Comment Checker](https://jb2302.com/tools/reddit-comment-checker/)
+  
 Need human-written, managed execution instead of DIY workflows?
 * [Managed Reddit Marketing](https://jb2302.com/reddit-marketing-service/)
 * [Reddit SEO & AI Visibility](https://jb2302.com/reddit-seo-service/)
